@@ -1,0 +1,15 @@
+// 编译期出厂变量层：进入 web._assets_primary_variables bundle，
+// 在 web primary_variables.scss 之后、secondary/bootstrap/ui 编译之前生效。
+// 出厂 = Celadon 青瓷 · 浅色。不修改 odoo submodule 任何文件（DEC-05）。
+$o-community-color: #2e7d6b;
+$o-brand-odoo: #2e7d6b;
+$o-brand-primary: #2e7d6b;
+$o-action: #2e7d6b;
+$o-main-link-color: #276b5c;
+$o-input-border-required: #2e7d6b;
+$o-view-background-color: #f5f3ec;
+$o-navbar-background: #20332c;
+$o-success: #3e8e5a;
+$o-info: #3e6e8e;
+$o-warning: #a06a1c;
+$o-danger: #b5443c;

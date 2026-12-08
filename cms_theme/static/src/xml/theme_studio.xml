@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="cms_theme.Systray">
+        <button type="button" class="qj-systray btn o_nav_entry p-0 border-0"
+                t-on-click="open" data-testid="qj-systray"
+                t-att-title="'主题工作室 · ' + meta.label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-2 2v1c0 1.5-1 3-2 3z"/>
+                <circle cx="7.5" cy="11.5" r="1"/>
+                <circle cx="11" cy="7.5" r="1"/>
+                <circle cx="15.5" cy="9.5" r="1"/>
+            </svg>
+            <span class="qj-systray-tag d-none d-lg-inline" t-esc="meta.tag"/>
+        </button>
+    </t>
+
+    <t t-name="cms_theme.ThemeStudio">
+        <Dialog size="'lg'" title="'玩码主题工作室'" contentClass="'qj-studio'">
+            <div class="qj-sec">
+                <div class="qj-sec-title">主题皮肤</div>
+                <div t-if="!hasThemes" class="qj-hint">主题注册表未加载（会话信息缺失），当前仅出厂令牌生效；请刷新页面重试。</div>
+                <div class="qj-cards">
+                    <t t-foreach="themes" t-as="t" t-key="t.id">
+                        <button type="button" class="qj-card"
+                                t-att-class="{ active: state.theme === t.id, wide: t.vip }"
+                                t-att-data-testid="'qj-card-' + t.id"
+                                t-on-click="() => this.pick(t.id)">
+                            <span class="qj-card-head">
+                                <span class="qj-card-dot" t-att-style="'background:' + t.chip"/>
+                                <span t-esc="t.label"/>
+                                <em t-if="t.vip" class="qj-vip">SVIP</em>
+                            </span>
+                            <span class="qj-card-sub" t-esc="t.sub"/>
+                            <span class="qj-card-sw">
+                                <t t-foreach="t.swatches" t-as="s" t-key="s">
+                                    <i t-att-style="'background:' + s"/>
+                                </t>
+                            </span>
+                        </button>
+                    </t>
+                </div>
+            </div>
+            <div class="qj-sec">
+                <div class="qj-sec-title">明暗模式 / 列表密度</div>
+                <div class="qj-row">
+                    <div class="qj-seg" data-testid="qj-mode-seg">
+                        <button type="button" t-att-class="{ active: state.mode === 'light' }"
+                                t-on-click="() => this.setMode('light')">浅色</button>
+                        <button type="button" t-att-class="{ active: state.mode === 'dark' }"
+                                t-on-click="() => this.setMode('dark')">深色</button>
+                    </div>
+                    <div class="qj-seg" data-testid="qj-density-seg">
+                        <button type="button" t-att-class="{ active: state.density === 'comfortable' }"
+                                t-on-click="() => this.setDensity('comfortable')">舒适</button>
+                        <button type="button" t-att-class="{ active: state.density === 'compact' }"
+                                t-on-click="() => this.setDensity('compact')">紧凑</button>
+                    </div>
+                </div>
+            </div>
+            <div class="qj-sec">
+                <div class="qj-sec-title">形态旋钮</div>
+                <div class="qj-row">
+                    <div class="qj-slider">
+                        <label for="qjRadius">圆角</label>
+                        <input id="qjRadius" type="range" min="0" max="16" step="1"
+                               t-att-value="state.radius" t-on-input="onRadius"
+                               data-testid="qj-radius"/>
+                        <output t-esc="state.radius + 'px'"/>
+                    </div>
+                    <div class="qj-slider">
+                        <label for="qjFont">字号</label>
+                        <input id="qjFont" type="range" min="90" max="115" step="5"
+                               t-att-value="state.font_scale" t-on-input="onFont"
+                               data-testid="qj-font"/>
+                        <output t-esc="state.font_scale + '%'"/>
+                    </div>
+                </div>
+            </div>
+            <div class="qj-sec">
+                <div class="qj-sec-title">品牌主色 ACCENT</div>
+                <div class="qj-presets" data-testid="qj-presets">
+                    <t t-foreach="presets" t-as="p" t-key="p">
+                        <button type="button" class="qj-preset" t-att-style="'background:' + p"
+                                t-att-class="{ active: state.accent === p }"
+                                t-att-title="p" t-on-click="() => this.setAccent(p)"/>
+                    </t>
+                    <input type="color" t-att-value="state.accent || presets[0]"
+                           t-on-input="onColor" data-testid="qj-color" title="自定义品牌主色"/>
+                    <button type="button" class="btn btn-secondary btn-sm"
+                            t-on-click="clearAccent">主题默认</button>
+                </div>
+                <div class="qj-hint">点色点即换主色（自动计算按钮文字对比色）；「主题默认」恢复该主题出厂主色。</div>
+            </div>
+            <div class="qj-actions">
+                <button type="button" class="btn btn-secondary" t-on-click="reset"
+                        data-testid="qj-reset">重置形态</button>
+                <button type="button" class="btn btn-secondary" t-on-click="exportTokens"
+                        data-testid="qj-export">导出 JSON</button>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="props.close"
+                        data-testid="qj-done">完成</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

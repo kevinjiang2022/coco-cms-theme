@@ -1,0 +1,831 @@
+// 运行时表面映射层：把令牌落到 Odoo 18 真实选择器与 Element Plus 变量上。
+// 前缀 body[data-qj-theme] 保证特异性高于基座编译产物，无需 !important、无需改基座。
+body[data-qj-theme] {
+    // Element Plus（cms_core 视图使用）：CSS 变量运行时接管，不依赖 cms_core 安装顺序
+    --el-color-primary: var(--qj-primary);
+    --el-color-primary-dark-2: color-mix(in srgb, var(--qj-primary) 80%, var(--qj-mix-base));
+    --el-color-primary-light-3: color-mix(in srgb, var(--qj-primary) 70%, var(--qj-mix-base));
+    --el-color-primary-light-5: color-mix(in srgb, var(--qj-primary) 50%, var(--qj-mix-base));
+    --el-color-primary-light-7: color-mix(in srgb, var(--qj-primary) 30%, var(--qj-mix-base));
+    --el-color-primary-light-8: color-mix(in srgb, var(--qj-primary) 20%, var(--qj-mix-base));
+    --el-color-primary-light-9: color-mix(in srgb, var(--qj-primary) 10%, var(--qj-mix-base));
+    --el-color-success: var(--qj-success);
+    --el-color-warning: var(--qj-warning);
+    --el-color-danger: var(--qj-danger);
+    --el-color-error: var(--qj-danger);
+    --el-color-info: var(--qj-info);
+    --el-bg-color: var(--qj-surface);
+    --el-bg-color-overlay: var(--qj-surface);
+    --el-bg-color-page: var(--qj-bg);
+    --el-text-color-primary: var(--qj-fg);
+    --el-text-color-regular: var(--qj-fg);
+    --el-text-color-secondary: var(--qj-muted);
+    --el-text-color-placeholder: var(--qj-muted);
+    --el-border-color: var(--qj-border);
+    --el-border-color-light: var(--qj-border);
+    --el-border-color-lighter: var(--qj-border);
+    --el-fill-color: var(--qj-surface2);
+    --el-fill-color-light: var(--qj-surface2);
+    --el-fill-color-lighter: var(--qj-surface2);
+    --el-fill-color-blank: var(--qj-surface);
+    --el-border-radius-base: var(--qj-radius);
+    --el-font-size-base: calc(14px * var(--qj-font-scale));
+}
+
+// .o_web_client 即 body 自身，必须用复合选择器（后代选择器永不命中）
+body[data-qj-theme].o_web_client {
+    background: var(--qj-bg);
+    color: var(--qj-fg);
+    font-family: var(--qj-font-body);
+    font-size: calc(14px * var(--qj-font-scale));
+}
+
+// 顶栏
+body[data-qj-theme] .o_main_navbar {
+    background: var(--qj-navbar);
+    border-bottom-color: var(--qj-border);
+    color: var(--qj-nav-fg);
+}
+body[data-qj-theme] .o_main_navbar .o_menu_brand,
+body[data-qj-theme] .o_main_navbar .o_navbar_apps_menu button,
+body[data-qj-theme] .o_main_navbar .o_menu_sections .o_nav_entry,
+body[data-qj-theme] .o_main_navbar .o_menu_systray .o_nav_entry,
+body[data-qj-theme] .o_main_navbar .o_menu_systray button {
+    color: var(--qj-nav-fg);
+}
+body[data-qj-theme] .o_main_navbar .o_menu_sections .o_nav_entry:hover,
+body[data-qj-theme] .o_main_navbar .o_menu_systray button:hover,
+body[data-qj-theme] .o_main_navbar .o_navbar_apps_menu button:hover {
+    background: color-mix(in srgb, var(--qj-nav-fg) 12%, transparent);
+    color: var(--qj-nav-fg);
+}
+body[data-qj-theme] .o_main_navbar .o_menu_sections .o_nav_entry.active,
+body[data-qj-theme] .o_main_navbar .o_menu_sections .o_nav_entry.o_active {
+    background: color-mix(in srgb, var(--qj-nav-fg) 16%, transparent);
+    color: var(--qj-nav-fg);
+}
+body[data-qj-theme] .o_main_navbar .text-muted,
+body[data-qj-theme] .o_main_navbar .o_menu_systray .text-muted {
+    color: var(--qj-nav-muted);
+}
+
+// 下拉 / 弹层 / 对话框
+body[data-qj-theme] .dropdown-menu {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    border-radius: var(--qj-radius);
+    box-shadow: var(--qj-shadow);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .dropdown-item {
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .dropdown-item:hover,
+body[data-qj-theme] .dropdown-item:focus {
+    background: var(--qj-surface2);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .dropdown-item.active,
+body[data-qj-theme] .dropdown-item.selected {
+    background: var(--qj-primary-soft);
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .dropdown-divider {
+    border-top-color: var(--qj-border);
+}
+body[data-qj-theme] .modal-content {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    border-radius: var(--qj-radius);
+    color: var(--qj-fg);
+    box-shadow: var(--qj-shadow);
+}
+body[data-qj-theme] .modal-header,
+body[data-qj-theme] .modal-footer {
+    border-color: var(--qj-border);
+}
+// Bootstrap 编译期给 .modal-title 固定深灰，深色主题下几乎不可见，须令牌接管
+body[data-qj-theme] .modal-title {
+    color: var(--qj-fg);
+}
+// Odoo 标题统一吃编译期 --heading-color（深灰），深色主题下设置页等标题不可见
+body[data-qj-theme] {
+    --heading-color: var(--qj-fg);
+}
+body[data-qj-theme] .tooltip .tooltip-inner {
+    background: var(--qj-fg);
+    color: var(--qj-bg);
+    border-radius: calc(var(--qj-radius) * .6);
+}
+
+// 控制面板 / 面包屑 / 搜索
+body[data-qj-theme] .o_control_panel {
+    background: var(--qj-bg);
+    border-bottom-color: var(--qj-border);
+    padding-top: var(--qj-cp-pad);
+    padding-bottom: var(--qj-cp-pad);
+}
+body[data-qj-theme] .o_control_panel .breadcrumb .breadcrumb-item a {
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .o_control_panel .breadcrumb .breadcrumb-item.active,
+body[data-qj-theme] .o_control_panel .o_breadcrumb .active {
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_searchview .o_searchview_input_container {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    border-radius: var(--qj-radius);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_searchview .o_searchview_input {
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_searchview .o_searchview_facet {
+    background: var(--qj-primary-soft);
+    border-color: var(--qj-border);
+    color: var(--qj-primary);
+    border-radius: calc(var(--qj-radius) * .6);
+}
+body[data-qj-theme] .o_searchview .o_searchview_facet .o_facet_remove {
+    color: var(--qj-primary);
+}
+
+// 按钮
+body[data-qj-theme] .btn-primary,
+body[data-qj-theme] .btn-fill-primary {
+    background: var(--qj-primary);
+    border-color: var(--qj-primary);
+    color: var(--qj-on-primary);
+}
+body[data-qj-theme] .btn-primary:hover,
+body[data-qj-theme] .btn-fill-primary:hover {
+    background: color-mix(in srgb, var(--qj-primary) 86%, var(--qj-mix-base));
+    border-color: color-mix(in srgb, var(--qj-primary) 86%, var(--qj-mix-base));
+    color: var(--qj-on-primary);
+}
+body[data-qj-theme] .btn-primary:focus-visible,
+body[data-qj-theme] .btn-fill-primary:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--qj-primary) 35%, transparent);
+}
+body[data-qj-theme] .btn-secondary {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .btn-secondary:hover {
+    background: var(--qj-surface2);
+    border-color: var(--qj-border);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .btn-outline-primary {
+    border-color: var(--qj-primary);
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .btn-outline-primary:hover {
+    background: var(--qj-primary);
+    color: var(--qj-on-primary);
+}
+body[data-qj-theme] .btn-link {
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .btn-danger {
+    background: var(--qj-danger);
+    border-color: var(--qj-danger);
+}
+body[data-qj-theme] .btn-success {
+    background: var(--qj-success);
+    border-color: var(--qj-success);
+}
+
+// Bootstrap 语义工具类穷举夺回（B-6）：BS 5.3 的 .text-*/.bg-*/.text-bg-*/.border-*/.link-*
+// 均带 !important（rgba(var(--bs-*-rgb),…) 编译期值），须同级 !important 覆盖。
+// 元组：(名称, 文字色, 背景色, text-bg 前景色, 边框色)
+$qj-utils: (
+    ("primary", var(--qj-primary), var(--qj-primary), var(--qj-on-primary), var(--qj-primary)),
+    ("success", var(--qj-success), var(--qj-success), var(--qj-on-success), var(--qj-success)),
+    ("warning", var(--qj-warning), var(--qj-warning), var(--qj-on-warning), var(--qj-warning)),
+    ("danger", var(--qj-danger), var(--qj-danger), var(--qj-on-danger), var(--qj-danger)),
+    ("info", var(--qj-info), var(--qj-info), var(--qj-on-info), var(--qj-info)),
+    ("secondary", var(--qj-muted), var(--qj-surface2), var(--qj-muted), var(--qj-border)),
+);
+@each $u in $qj-utils {
+    $name: nth($u, 1);
+    $fg: nth($u, 2);
+    $bg: nth($u, 3);
+    $on: nth($u, 4);
+    $bd: nth($u, 5);
+    body[data-qj-theme] .text-#{$name} { color: $fg !important; }
+    body[data-qj-theme] .bg-#{$name} { background-color: $bg !important; }
+    body[data-qj-theme] .text-bg-#{$name} {
+        background-color: $bg !important;
+        color: $on !important;
+    }
+    body[data-qj-theme] .border-#{$name} { border-color: $bd !important; }
+    body[data-qj-theme] .link-#{$name} { color: $fg !important; }
+}
+// 明暗中性工具类：text-dark 自适应为前景色（深色模式下仍可读）
+body[data-qj-theme] .text-light { color: var(--qj-nav-fg) !important; }
+body[data-qj-theme] .text-dark { color: var(--qj-fg) !important; }
+body[data-qj-theme] .text-body { color: var(--qj-fg) !important; }
+body[data-qj-theme] .bg-light { background-color: var(--qj-surface2) !important; }
+body[data-qj-theme] .bg-dark { background-color: var(--qj-navbar) !important; }
+body[data-qj-theme] .bg-body { background-color: var(--qj-bg) !important; }
+body[data-qj-theme] .bg-white { background-color: var(--qj-surface) !important; }
+body[data-qj-theme] .text-bg-light {
+    background-color: var(--qj-surface2) !important;
+    color: var(--qj-fg) !important;
+}
+body[data-qj-theme] .text-bg-dark {
+    background-color: var(--qj-navbar) !important;
+    color: var(--qj-nav-fg) !important;
+}
+body[data-qj-theme] .border-light,
+body[data-qj-theme] .border-dark,
+body[data-qj-theme] .border-white {
+    border-color: var(--qj-border) !important;
+}
+
+// 列表视图
+body[data-qj-theme] .o_list_view .o_list_table {
+    background: var(--qj-surface);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_list_view .o_list_table thead th {
+    background: var(--qj-surface2);
+    border-color: var(--qj-border);
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .o_list_view .o_list_table thead th button {
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .o_list_view .o_data_row > td {
+    border-color: var(--qj-border);
+    padding-top: var(--qj-row-pad);
+    padding-bottom: var(--qj-row-pad);
+    background: var(--qj-surface);
+}
+body[data-qj-theme] .o_list_view .o_data_row:hover > td {
+    background: var(--qj-primary-soft);
+}
+body[data-qj-theme] .o_list_view .o_data_row.o_selected_row > td {
+    background: var(--qj-primary-soft);
+}
+body[data-qj-theme] .o_list_view .o_list_record_selector input,
+body[data-qj-theme] .o_list_view .o_data_row input[type="checkbox"] {
+    accent-color: var(--qj-primary);
+}
+body[data-qj-theme] .o_list_view .o_field_widget a,
+body[data-qj-theme] .o_list_view a.o_field_widget {
+    color: var(--qj-primary);
+}
+
+// 表单视图
+body[data-qj-theme] .o_form_view .o_form_sheet_bg {
+    background: var(--qj-bg);
+}
+body[data-qj-theme] .o_form_view .o_form_sheet {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    border-radius: var(--qj-radius);
+    box-shadow: var(--qj-shadow);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_form_view .oe_title h1,
+body[data-qj-theme] .o_form_view .oe_title h1 input {
+    font-family: var(--qj-font-display);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_form_view .o_form_statusbar {
+    background: var(--qj-surface2);
+    border-bottom-color: var(--qj-border);
+}
+body[data-qj-theme] .o_form_view .o_form_statusbar .o_statusbar_status button {
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .o_form_view .o_form_statusbar .o_statusbar_status button.o_active,
+body[data-qj-theme] .o_form_view .o_form_statusbar .o_statusbar_status button.active {
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .o_form_view .o_horizontal_separator {
+    color: var(--qj-fg);
+    border-bottom-color: var(--qj-border);
+}
+body[data-qj-theme] .o_form_view .o_inner_group .o_wrap_label label {
+    color: var(--qj-muted);
+}
+
+// 输入控件（L-1：边框用 border-strong，图形对比 ≥3:1）
+body[data-qj-theme] .o_input,
+body[data-qj-theme] .form-control {
+    background: var(--qj-surface);
+    border-color: var(--qj-border-strong);
+    color: var(--qj-fg);
+    border-radius: calc(var(--qj-radius) * .6);
+}
+body[data-qj-theme] .o_input:focus,
+body[data-qj-theme] .form-control:focus {
+    border-color: var(--qj-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--qj-primary) 22%, transparent);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_input::placeholder,
+body[data-qj-theme] .form-control::placeholder {
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .form-select {
+    background-color: var(--qj-surface);
+    border-color: var(--qj-border-strong);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .form-select:focus {
+    border-color: var(--qj-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--qj-primary) 22%, transparent);
+}
+body[data-qj-theme] .form-check-input {
+    background-color: var(--qj-surface);
+    border-color: var(--qj-border-strong);
+}
+body[data-qj-theme] .form-check-input:checked {
+    background-color: var(--qj-primary);
+    border-color: var(--qj-primary);
+}
+body[data-qj-theme] .form-check-input:focus {
+    border-color: var(--qj-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--qj-primary) 22%, transparent);
+}
+body[data-qj-theme] .el-input__wrapper {
+    box-shadow: 0 0 0 1px var(--qj-border-strong) inset;
+}
+// 深色模式：BS 编译期黑叉/黑箭头不可见，反色夺回
+body[data-qj-theme][data-qj-mode="dark"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+body[data-qj-theme][data-qj-mode="dark"] .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e8e4d6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+// 看板
+body[data-qj-theme] .o_kanban_view {
+    background: var(--qj-bg);
+}
+body[data-qj-theme] .o_kanban_view .o_kanban_record {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    border-radius: var(--qj-radius);
+    box-shadow: var(--qj-shadow);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_kanban_view .o_kanban_record .o_kanban_record_title {
+    color: var(--qj-fg);
+    font-family: var(--qj-font-display);
+}
+body[data-qj-theme] .o_kanban_view .o_kanban_record:hover {
+    border-color: var(--qj-primary);
+}
+body[data-qj-theme] .o_kanban_view .o_kanban_group_header {
+    background: var(--qj-surface2);
+    color: var(--qj-fg);
+}
+
+// Chatter
+body[data-qj-theme] .o_Chatter {
+    background: var(--qj-surface);
+    border-left-color: var(--qj-border);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_Chatter .o_Chatter_topbar {
+    border-bottom-color: var(--qj-border);
+}
+body[data-qj-theme] .o-mail-Message {
+    background: var(--qj-surface2);
+    border-radius: var(--qj-radius);
+}
+body[data-qj-theme] .o-mail-Message.o-mail-Message-note {
+    background: color-mix(in srgb, var(--qj-warning) 14%, var(--qj-surface));
+}
+
+// 页签 / 分页 / 进度 / 提示
+body[data-qj-theme] .nav-tabs {
+    border-bottom-color: var(--qj-border);
+}
+body[data-qj-theme] .nav-tabs .nav-link {
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .nav-tabs .nav-link.active {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    border-bottom-color: var(--qj-surface);
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .page-link {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .page-item.active .page-link {
+    background: var(--qj-primary);
+    border-color: var(--qj-primary);
+    color: var(--qj-on-primary);
+}
+body[data-qj-theme] .progress {
+    background: var(--qj-surface2);
+    border-radius: var(--qj-radius);
+}
+body[data-qj-theme] .progress-bar {
+    background: var(--qj-primary);
+}
+body[data-qj-theme] .alert-success {
+    background: color-mix(in srgb, var(--qj-success) 12%, var(--qj-surface));
+    border-color: color-mix(in srgb, var(--qj-success) 35%, var(--qj-surface));
+    color: var(--qj-success);
+}
+body[data-qj-theme] .alert-warning {
+    background: color-mix(in srgb, var(--qj-warning) 14%, var(--qj-surface));
+    border-color: color-mix(in srgb, var(--qj-warning) 38%, var(--qj-surface));
+    color: var(--qj-warning);
+}
+body[data-qj-theme] .alert-danger {
+    background: color-mix(in srgb, var(--qj-danger) 12%, var(--qj-surface));
+    border-color: color-mix(in srgb, var(--qj-danger) 35%, var(--qj-surface));
+    color: var(--qj-danger);
+}
+body[data-qj-theme] .alert-info {
+    background: color-mix(in srgb, var(--qj-info) 12%, var(--qj-surface));
+    border-color: color-mix(in srgb, var(--qj-info) 35%, var(--qj-surface));
+    color: var(--qj-info);
+}
+
+// 文本 / 链接 / 选中 / 焦点（Bootstrap .text-muted 带 !important，须同级夺回）
+body[data-qj-theme] .text-muted {
+    color: var(--qj-muted) !important;
+}
+body[data-qj-theme] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.o_nav_entry) {
+    color: var(--qj-primary);
+}
+body[data-qj-theme] ::selection {
+    background: color-mix(in srgb, var(--qj-primary) 30%, transparent);
+}
+body[data-qj-theme] :focus-visible {
+    outline: 2px solid var(--qj-primary);
+    outline-offset: 2px;
+}
+
+// 等宽数字（子午/领事/御金的数据气质）
+body[data-qj-theme="meridian"] .o_monetary_field,
+body[data-qj-theme="consul"] .o_monetary_field,
+body[data-qj-theme="sovereign"] .o_monetary_field,
+body[data-qj-theme="meridian"] .o_float_field,
+body[data-qj-theme="consul"] .o_float_field,
+body[data-qj-theme="sovereign"] .o_float_field {
+    font-family: var(--qj-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+// 圆角旋钮统一落点
+body[data-qj-theme] .btn,
+body[data-qj-theme] .card,
+body[data-qj-theme] .dropdown-menu,
+body[data-qj-theme] .modal-content,
+body[data-qj-theme] .o_form_sheet,
+body[data-qj-theme] .o_kanban_record {
+    border-radius: var(--qj-radius);
+}
+body[data-qj-theme] .badge {
+    border-radius: calc(var(--qj-radius) * .6);
+}
+
+// 滚动条语言
+body[data-qj-theme] ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+body[data-qj-theme] ::-webkit-scrollbar-track {
+    background: var(--qj-bg);
+}
+body[data-qj-theme] ::-webkit-scrollbar-thumb {
+    background: var(--qj-border);
+    border-radius: 6px;
+    border: 2px solid var(--qj-bg);
+}
+body[data-qj-theme] ::-webkit-scrollbar-thumb:hover {
+    background: var(--qj-muted);
+}
+
+// cms_core 桥接层：基座组件库存在全局硬编码（.el-button--primary 背景写死品牌绿、
+// 搜索面板/类型页签条写死白底），此处以更高特异性恢复 EP 变量语义与令牌表面。
+// 仅 CSS 覆盖，不改基座代码；卸载本模块即恢复基座原貌。
+body[data-qj-theme] .el-button--primary,
+body[data-qj-theme] .el-button--success {
+    background-color: var(--el-button-bg-color);
+    border-color: var(--el-button-border-color);
+    color: var(--el-button-text-color);
+}
+body[data-qj-theme] .el-button--primary:hover,
+body[data-qj-theme] .el-button--primary:focus,
+body[data-qj-theme] .el-button--success:hover,
+body[data-qj-theme] .el-button--success:focus {
+    background-color: var(--el-button-hover-bg-color);
+    border-color: var(--el-button-hover-border-color);
+    color: var(--el-button-hover-text-color);
+}
+body[data-qj-theme] .el-button--primary:active,
+body[data-qj-theme] .el-button--success:active {
+    background-color: var(--el-button-active-bg-color);
+    border-color: var(--el-button-active-border-color);
+}
+body[data-qj-theme] .el-button--primary:disabled,
+body[data-qj-theme] .el-button--primary.is-disabled,
+body[data-qj-theme] .el-button--success:disabled,
+body[data-qj-theme] .el-button--success.is-disabled {
+    background-color: var(--el-button-disabled-bg-color);
+    border-color: var(--el-button-disabled-border-color);
+    color: var(--el-button-disabled-text-color);
+}
+
+body[data-qj-theme] .f-listview_searchpanel,
+body[data-qj-theme] .f-listview_searchpanel--container {
+    background-color: var(--qj-surface);
+}
+body[data-qj-theme] .fresh-searchview .el-form-item__label {
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .seals-matter-type-bar {
+    background: var(--qj-surface);
+}
+body[data-qj-theme] .seals-type-card {
+    background: var(--qj-surface2);
+    border-color: var(--qj-border);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .seals-type-card:hover {
+    background: color-mix(in srgb, var(--qj-primary) 8%, var(--qj-surface2));
+    border-color: var(--qj-border);
+}
+body[data-qj-theme] .seals-type-card.active {
+    background: var(--qj-primary-soft);
+    border-color: var(--qj-primary);
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .seals-type-card__icon {
+    background: color-mix(in srgb, var(--qj-primary) 10%, transparent);
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .seals-type-card__count {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .seals-type-card.active .seals-type-card__count {
+    background: var(--qj-surface);
+    border-color: var(--qj-primary);
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .el-pagination .el-input__wrapper {
+    background-color: var(--qj-surface);
+    box-shadow: 0 0 0 1px var(--qj-border) inset;
+}
+body[data-qj-theme] .f-listview__header {
+    background-color: var(--qj-surface);
+}
+
+// 基座 Bootstrap 的 .card 在元素级重声明 --card-bg（编译期 $card-bg），
+// body 级变量桥接无法胜出，必须在同元素级以更高特异性接管。
+body[data-qj-theme] .card {
+    --card-bg: var(--qj-surface);
+    --card-color: var(--qj-fg);
+}
+// 设置页（web settings_form_view 的视图底色/页签变量/灰阶标题栏均为编译期硬编码）
+body[data-qj-theme] .o_base_settings_view .o_form_renderer {
+    --settings__tab-bg: var(--qj-surface);
+    --settings__tab-bg--active: var(--qj-primary-soft);
+    --settings__tab-color: var(--qj-muted);
+    --settings__title-bg: var(--qj-surface2);
+}
+body[data-qj-theme] .o_base_settings_view .o_form_renderer .o_setting_container .settings {
+    background-color: var(--qj-bg);
+}
+body[data-qj-theme] .o_base_settings_view .o_form_renderer .o_setting_container .settings .settingSearchHeader {
+    background-color: var(--qj-surface2);
+}
+body[data-qj-theme] .o_base_settings_view .o_form_renderer .o_setting_container .settings_tab .tab:hover,
+body[data-qj-theme] .o_base_settings_view .o_form_renderer .o_setting_container .settings_tab .tab.selected {
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .o_base_settings_view .o_form_renderer .o_setting_container .settings_tab .selected {
+    box-shadow: inset 2px 0 0 var(--qj-primary);
+}
+body[data-qj-theme] {
+    --primary-color: var(--qj-primary);
+    --success-color: var(--qj-success);
+    --error-color: var(--qj-danger);
+    --warning-color: var(--qj-warning);
+    --bg-color: var(--qj-bg);
+    --card-bg: var(--qj-surface);
+    --text-main: var(--qj-fg);
+    --text-secondary: var(--qj-muted);
+    --border-color: var(--qj-border);
+}
+// 工作台看板（cms_core bi_dashboard）已令牌原生：SCSS 与图表 JS 直接消费 --qj-*，
+// 明暗/主题切换由 MutationObserver 重渲染图表，无需在此逐类桥接。
+
+// 首页工作台（cms_core widgets/dashboard 硬编码白卡/奶油应用格/蓝绿强调）纳入令牌
+body[data-qj-theme] .f-dashboard-container {
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .f-stat-card,
+body[data-qj-theme] .f-quick-apps,
+body[data-qj-theme] .f-contract-template,
+body[data-qj-theme] .f-right-panel,
+body[data-qj-theme] .f-contract-item,
+body[data-qj-theme] .f-seal-item {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+}
+body[data-qj-theme] .f-app-item,
+body[data-qj-theme] .f-contract-template .f-template-item,
+body[data-qj-theme] .f-notification-item,
+body[data-qj-theme] .f-icon-label,
+body[data-qj-theme] .f-company-code {
+    background: var(--qj-surface2);
+    border-color: var(--qj-border);
+}
+body[data-qj-theme] .f-app-item:hover {
+    background: color-mix(in srgb, var(--qj-primary) 6%, var(--qj-surface));
+    border-color: var(--qj-primary);
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .f-app-item:hover .f-app-name {
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .f-app-icon {
+    background: color-mix(in srgb, var(--qj-primary) 8%, transparent);
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .f-contract-template .f-template-item:hover,
+body[data-qj-theme] .f-notification-item:hover {
+    background: var(--qj-primary-soft);
+    border-color: var(--qj-primary);
+}
+body[data-qj-theme] .f-stat-number,
+body[data-qj-theme] .f-contract-title span,
+body[data-qj-theme] .f-seal-title span,
+body[data-qj-theme] .f-value,
+body[data-qj-theme] .f-user-name,
+body[data-qj-theme] .f-info-value,
+body[data-qj-theme] .f-notification-text-title,
+body[data-qj-theme] .f-contract-template .f-template-name {
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .f-tab-label,
+body[data-qj-theme] .f-stat-title,
+body[data-qj-theme] .f-stat-link,
+body[data-qj-theme] .f-stat-detail,
+body[data-qj-theme] .f-stat-footer,
+body[data-qj-theme] .f-app-name,
+body[data-qj-theme] .f-tab,
+body[data-qj-theme] .f-label,
+body[data-qj-theme] .f-info-label,
+body[data-qj-theme] .f-loading-state,
+body[data-qj-theme] .f-empty-state p,
+body[data-qj-theme] .f-pagination-info,
+body[data-qj-theme] .f-notification-text,
+body[data-qj-theme] .f-notification-date,
+body[data-qj-theme] .f-greeting-note,
+body[data-qj-theme] .f-icon-label,
+body[data-qj-theme] .f-company-code,
+body[data-qj-theme] .f-contract-template .f-tab,
+body[data-qj-theme] .f-contract-template .f-loading-state,
+body[data-qj-theme] .f-contract-template .f-empty-state,
+body[data-qj-theme] .f-contract-template .f-action-link.disabled {
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .f-tab:hover,
+body[data-qj-theme] .f-tab.f-active,
+body[data-qj-theme] .f-contract-template .f-tab:hover,
+body[data-qj-theme] .f-contract-template .f-tab.f-active {
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .f-tab.f-active,
+body[data-qj-theme] .f-contract-template .f-tab.f-active {
+    border-bottom-color: var(--qj-primary);
+}
+body[data-qj-theme] .f-stat-link:hover,
+body[data-qj-theme] .f-contract-template .f-template-file-icon,
+body[data-qj-theme] .f-value.f-date,
+body[data-qj-theme] .f-page-btn:hover {
+    color: var(--qj-primary);
+}
+body[data-qj-theme] .f-page-btn:hover {
+    border-color: var(--qj-primary);
+}
+body[data-qj-theme] .f-btn-audit,
+body[data-qj-theme] .f-btn-retry {
+    background: var(--qj-primary);
+    color: var(--qj-on-primary);
+}
+body[data-qj-theme] .f-btn-audit:hover,
+body[data-qj-theme] .f-btn-retry:hover,
+body[data-qj-theme] .f-btn-primary:hover {
+    background: color-mix(in srgb, var(--qj-primary) 86%, var(--qj-mix-base));
+}
+body[data-qj-theme] .f-btn-recall {
+    background: var(--qj-danger);
+}
+body[data-qj-theme] .f-btn-recall:hover {
+    background: color-mix(in srgb, var(--qj-danger) 86%, var(--qj-mix-base));
+}
+body[data-qj-theme] .f-error-message {
+    color: var(--qj-danger);
+}
+body[data-qj-theme] .f-btn-primary,
+body[data-qj-theme] .f-page-btn.f-active {
+    color: var(--qj-on-primary);
+}
+body[data-qj-theme] .f-btn-secondary {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    color: var(--qj-muted);
+}
+body[data-qj-theme] .f-btn-secondary:hover {
+    background: var(--qj-surface2);
+    border-color: var(--qj-border);
+}
+body[data-qj-theme] .f-page-btn {
+    background: var(--qj-surface);
+    border-color: var(--qj-border);
+    color: var(--qj-fg);
+}
+body[data-qj-theme] .f-page-btn.f-active {
+    background: var(--qj-primary);
+    border-color: var(--qj-primary);
+}
+body[data-qj-theme] .f-spinner {
+    border-color: var(--qj-border);
+    border-top-color: var(--qj-primary);
+}
+body[data-qj-theme] .f-greeting-time {
+    color: var(--qj-warning);
+}
+body[data-qj-theme] .f-tag-industry {
+    background: color-mix(in srgb, var(--qj-success) 14%, var(--qj-surface));
+    color: var(--qj-success);
+}
+body[data-qj-theme] .f-tag-expired {
+    background: color-mix(in srgb, var(--qj-danger) 14%, var(--qj-surface));
+    color: var(--qj-danger);
+}
+body[data-qj-theme] .f-tag-seal-type {
+    background: color-mix(in srgb, var(--qj-info) 14%, var(--qj-surface));
+    color: var(--qj-info);
+}
+body[data-qj-theme] .f-notification-badge.f-error {
+    background: var(--qj-danger);
+}
+body[data-qj-theme] .f-user-panel {
+    background: linear-gradient(171.99deg, var(--qj-surface2) 6.17%, var(--qj-surface) 57.24%);
+}
+body[data-qj-theme] .f-user-avatar {
+    border-color: var(--qj-border);
+}
+body[data-qj-theme] .f-org-tooltip {
+    background: var(--qj-fg);
+    color: var(--qj-bg);
+}
+body[data-qj-theme] .f-tabs,
+body[data-qj-theme] .f-contract-template .f-tabs {
+    border-bottom-color: var(--qj-border);
+}
+body[data-qj-theme] .f-contract-title,
+body[data-qj-theme] .f-seal-title,
+body[data-qj-theme] .f-notifications,
+body[data-qj-theme] .f-notification-pagination {
+    border-color: var(--qj-border);
+}
+body[data-qj-theme] .f-contract-list::-webkit-scrollbar-track,
+body[data-qj-theme] .f-seal-list::-webkit-scrollbar-track,
+body[data-qj-theme] .f-notification-list::-webkit-scrollbar-track,
+body[data-qj-theme] .f-right-panel::-webkit-scrollbar-track {
+    background: var(--qj-bg);
+}
+body[data-qj-theme] .f-contract-list::-webkit-scrollbar-thumb,
+body[data-qj-theme] .f-seal-list::-webkit-scrollbar-thumb,
+body[data-qj-theme] .f-notification-list::-webkit-scrollbar-thumb,
+body[data-qj-theme] .f-right-panel::-webkit-scrollbar-thumb {
+    background: var(--qj-border);
+}
+body[data-qj-theme] .f-contract-list::-webkit-scrollbar-thumb:hover,
+body[data-qj-theme] .f-seal-list::-webkit-scrollbar-thumb:hover,
+body[data-qj-theme] .f-notification-list::-webkit-scrollbar-thumb:hover,
+body[data-qj-theme] .f-right-panel::-webkit-scrollbar-thumb:hover {
+    background: var(--qj-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-qj-theme] *,
+    body[data-qj-theme] *::before,
+    body[data-qj-theme] *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

@@ -1,0 +1,82 @@
+// L-6：登录页主题化。令牌由 tokens.scss 经 body[data-qj-theme][data-qj-mode] 提供，
+// 服务端注入出厂默认（cms_theme.default_theme / default_mode），本文件只做登录页布局皮肤。
+body.o_qj_login {
+    background: var(--qj-bg);
+    color: var(--qj-fg);
+    font-family: var(--qj-font-body);
+}
+body.o_qj_login .o_database_list {
+    background: var(--qj-surface) !important;
+    border: 1px solid var(--qj-border) !important;
+    border-radius: var(--qj-radius);
+    box-shadow: var(--qj-shadow);
+    color: var(--qj-fg);
+}
+body.o_qj_login .o_database_list .card-body {
+    background: transparent;
+}
+body.o_qj_login .o_database_list .border-bottom {
+    border-color: var(--qj-border) !important;
+}
+body.o_qj_login .o_cms_login_brand_name {
+    font-family: var(--qj-font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--qj-fg);
+}
+body.o_qj_login .form-control {
+    background: var(--qj-surface);
+    border-color: var(--qj-border-strong);
+    color: var(--qj-fg);
+    border-radius: calc(var(--qj-radius) * .6);
+}
+body.o_qj_login .form-control:focus {
+    border-color: var(--qj-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--qj-primary) 22%, transparent);
+    color: var(--qj-fg);
+}
+body.o_qj_login .form-control::placeholder {
+    color: var(--qj-muted);
+}
+body.o_qj_login .form-label,
+body.o_qj_login label {
+    color: var(--qj-muted);
+}
+body.o_qj_login .btn-primary {
+    background: var(--qj-primary);
+    border-color: var(--qj-primary);
+    color: var(--qj-on-primary);
+    border-radius: calc(var(--qj-radius) * .6);
+}
+body.o_qj_login .btn-primary:hover,
+body.o_qj_login .btn-primary:focus {
+    background: color-mix(in srgb, var(--qj-primary) 88%, var(--qj-fg));
+    border-color: color-mix(in srgb, var(--qj-primary) 88%, var(--qj-fg));
+    color: var(--qj-on-primary);
+}
+body.o_qj_login .btn-link,
+body.o_qj_login a {
+    color: var(--qj-primary);
+}
+body.o_qj_login .text-muted {
+    color: var(--qj-muted) !important;
+}
+body.o_qj_login .alert-danger {
+    background: color-mix(in srgb, var(--qj-danger) 12%, var(--qj-surface));
+    border-color: var(--qj-danger);
+    color: var(--qj-danger);
+}
+// 登录页自带滚动条也走主题色
+body.o_qj_login::-webkit-scrollbar {
+    width: 10px;
+}
+body.o_qj_login::-webkit-scrollbar-track {
+    background: var(--qj-bg);
+}
+body.o_qj_login::-webkit-scrollbar-thumb {
+    background: var(--qj-border-strong);
+    border-radius: 5px;
+}
+body.o_qj_login::-webkit-scrollbar-thumb:hover {
+    background: var(--qj-muted);
+}

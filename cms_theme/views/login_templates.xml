@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- L-6：登录页吃主题令牌。body 类换成 o_qj_login，令牌作用域由 data-qj-theme/mode 提供 -->
+    <template id="login_layout_theme" inherit_id="web.login_layout" name="qj login layout theme">
+        <xpath expr="//t[@t-set='body_classname']" position="replace">
+            <t t-set="body_classname" t-value="'o_qj_login'"/>
+        </xpath>
+    </template>
+
+    <!-- 仅登录页注入出厂默认主题/模式（后端页由运行时主题服务接管，不在此写入） -->
+    <template id="login_body_theme" inherit_id="web.layout" name="qj login body theme">
+        <xpath expr="//body" position="attributes">
+            <attribute name="t-att-data-qj-theme">body_classname == 'o_qj_login' and request.env['ir.config_parameter'].sudo().get_param('cms_theme.default_theme', 'celadon')</attribute>
+            <attribute name="t-att-data-qj-mode">body_classname == 'o_qj_login' and request.env['ir.config_parameter'].sudo().get_param('cms_theme.default_mode', 'light')</attribute>
+        </xpath>
+    </template>
+
+    <!-- REQ-10：门户/前台布局同样注入出厂默认主题（frontend_layout 为 primary 继承，不随 web.layout 继承传播） -->
+    <template id="frontend_body_theme" inherit_id="web.frontend_layout" name="qj frontend body theme">
+        <xpath expr="//body" position="attributes">
+            <attribute name="t-att-data-qj-theme">request.env['ir.config_parameter'].sudo().get_param('cms_theme.default_theme', 'celadon')</attribute>
+            <attribute name="t-att-data-qj-mode">request.env['ir.config_parameter'].sudo().get_param('cms_theme.default_mode', 'light')</attribute>
+        </xpath>
+    </template>
+</odoo>
