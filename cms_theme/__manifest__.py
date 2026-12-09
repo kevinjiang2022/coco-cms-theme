@@ -4,18 +4,31 @@
     "version": "18.0.1.0.0",
     "license": "OPL-1",
     "category": "Theme",
-    "summary": "五套商业级后端主题（青瓷/子午/皓白/领事/御金）× 明暗孪生，运行时切换、白标友好、零侵入基座",
+    "summary": "五套商业级 Odoo 18 后端主题 × 明暗孪生 / Five commercial backend themes with light-dark modes",
     "description": """
-Wanma Theme Studio — five commercial backend skins for Odoo 18
-=================================================================
-* Celadon 青瓷：纸墨青绿 + 金印，法务文书气质
-* Meridian 子午：钢青 + 冷瓷灰 + 等宽数字，数据致密
-* Blanc 皓白：纯白石墨 + 朱砂印，白标 / OEM 首选
-* Consul 领事：藏青银灰 + 绛红，商务正统
-* Sovereign 御金：暖黑鎏金 + 香槟文字，SVIP 尊享旗舰（深色优先）
+Wanma Theme Studio · 玩码主题工作室
+====================================
+Five commercial backend themes for Odoo 18, each with light/dark twin modes.
+Runtime switching, per-user persistence, white-label friendly and zero core intrusion.
 
-每套主题含浅色 / 深色孪生模式；圆角、列表密度、品牌主色、字号缩放运行时可调；
-偏好按用户持久化。编译期变量层 + 运行时令牌层双轨实现，不修改 Odoo 基座任何文件。
+五套商业级 Odoo 18 后端主题，每套均含浅色 / 深色孪生模式。
+支持运行时切换、按用户持久化、白标定制，并零侵入 Odoo 基座。
+
+Themes / 主题：
+* Celadon 青瓷 — warm paper + celadon green / 纸墨青绿 + 金印
+* Meridian 子午 — cool slate + electric blue / 钢青 + 冷瓷灰
+* Blanc 皓白 — pure white + graphite / 纯白石墨 + 朱砂印
+* Consul 领事 — deep navy + burgundy / 藏青银灰 + 绛红
+* Sovereign 御金 — warm black + gilded gold / 暖黑鎏金 + 香槟文字
+
+Theme Studio controls / 主题工作室：
+Light/dark mode, comfortable/compact density, radius 0–16px,
+font scale 90–115%, brand accent presets/custom color, reset and JSON token export.
+明暗模式、舒适 / 紧凑密度、圆角、字号、品牌主色、重置与 JSON 令牌导出均可运行时调整。
+
+Compatibility / 兼容性：
+Odoo 18.0 Community / Enterprise; depends only on web; system fonts only.
+Requires a valid OPL-1 license.
 """,
     "author": "Wanma Product",
     "depends": ["web"],
@@ -44,8 +57,8 @@ Wanma Theme Studio — five commercial backend skins for Odoo 18
         ],
     },
     "images": ["static/description/banner.png"],
-    "price": 249,
-    "currency": "USD",
+    "price": 20.53,
+    "currency": "EUR",
     "installable": True,
     "application": False,
     "auto_install": False,

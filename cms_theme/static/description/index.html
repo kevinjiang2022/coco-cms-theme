@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>Wanma Theme Studio — 五套商业级 Odoo 18 后端主题</title>
+<title>Wanma Theme Studio — 五套商业级 Odoo 18 后端主题 / Five Backend Themes</title>
 <style>
     :root {
         --ink: #24312b; --muted: #5d6b63; --paper: #f5f3ec; --card: #ffffff;
@@ -10,14 +10,19 @@
         --meridian: #1f5a96; --blanc: #1c1917; --consul: #1f3a5f; --svip: #8a6d1f;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { font: 15px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: var(--paper); }
     .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
     header.hero { background: linear-gradient(135deg, #20332c 0%, #2e7d6b 62%, #a9853c 130%); color: #efece1; padding: 56px 0 48px; }
     .hero h1 { font-family: Georgia, "Songti SC", serif; font-size: 34px; letter-spacing: .02em; margin-bottom: 10px; }
-    .hero p.sub { font-size: 16px; opacity: .92; max-width: 720px; }
+    .hero p.sub { font-size: 16px; opacity: .92; max-width: 760px; }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
     .chips span { border: 1px solid rgba(239, 236, 225, .45); border-radius: 999px; padding: 4px 14px; font-size: 12px; letter-spacing: .06em; }
-    section { padding: 40px 0 8px; }
+    .langnav { background: #fff; border-bottom: 1px solid var(--line); }
+    .langnav .wrap { display: flex; gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+    .langnav a { color: var(--celadon); border: 1px solid #bcd8cd; border-radius: 999px; padding: 5px 16px; text-decoration: none; font-weight: 600; }
+    .langnav a:hover, .langnav a:focus-visible { background: #e1eee8; outline: 2px solid var(--celadon); outline-offset: 2px; }
+    section { padding: 40px 0 8px; scroll-margin-top: 20px; }
     h2 { font-family: Georgia, "Songti SC", serif; font-size: 24px; margin-bottom: 6px; }
     h2 small { font-size: 12px; color: var(--muted); letter-spacing: .14em; margin-left: 10px; font-family: system-ui, sans-serif; }
     p.lead { color: var(--muted); margin-bottom: 22px; }
@@ -36,7 +41,7 @@
     .tcard .body { padding: 14px 18px 18px; }
     .sw { display: flex; gap: 6px; margin-bottom: 10px; }
     .sw i { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(0,0,0,.12); }
-    .kv { font-size: 12.5px; color: var(--muted); display: grid; grid-template-columns: 64px 1fr; row-gap: 3px; }
+    .kv { font-size: 12.5px; color: var(--muted); display: grid; grid-template-columns: 76px 1fr; row-gap: 3px; }
     .kv b { color: var(--ink); font-weight: 600; }
     .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .fcard { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
@@ -55,22 +60,26 @@
     ol.steps li { margin-bottom: 6px; }
     .note { background: #e1eee8; border: 1px solid #bcd8cd; border-radius: 10px; padding: 14px 18px; font-size: 13.5px; margin: 18px 0; }
     footer { margin-top: 44px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
-    @media (max-width: 720px) { .grid5, .feat, .shots { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .grid5, .feat, .shots { grid-template-columns: 1fr; } .kv { grid-template-columns: 64px 1fr; } }
 </style>
 </head>
 <body>
 <header class="hero">
     <div class="wrap">
         <h1>玩码主题工作室 · Wanma Theme Studio</h1>
-        <p class="sub">五套商业级后端主题 × 明暗孪生模式，为 Odoo 18 的合同、财务与运营团队而生。运行时切换、按用户持久化、白标友好；编译期变量层 + 运行时令牌层双轨实现，<b>不修改 Odoo 基座任何文件</b>。</p>
+        <p class="sub">五套商业级后端主题 × 明暗孪生模式，为 Odoo 18 的合同、财务与运营团队而生。运行时切换、按用户持久化、白标友好；编译期变量层 + 运行时令牌层双轨实现，<b>不修改 Odoo 基座任何文件</b>。<br><br>Five commercial backend skins with light/dark twin modes for Odoo 18 contract, finance and operations teams. Runtime switching, per-user persistence and white-label friendly — with <b>zero changes to the Odoo core</b>.</p>
         <div class="chips">
             <span>Odoo 18 CE / EE</span><span>5 主题 × 2 模式 = 10 组令牌</span><span>WCAG AA/AAA 实测对比</span><span>零基座侵入</span><span>OPL-1</span>
         </div>
     </div>
 </header>
 
+<nav class="langnav" aria-label="Language / 语言">
+    <div class="wrap"><a href="#zh">中文介绍</a><a href="#en">English description</a></div>
+</nav>
+
 <div class="wrap">
-<section>
+<section id="zh" lang="zh-CN">
     <h2>五套主题，五种生意气质<small>THEME MATRIX</small></h2>
     <p class="lead">从白标入门到 SVIP 黑金旗舰，每套主题都有独立的圆角、密度与字体气质默认值——差异不止换色。</p>
     <div class="grid5">
@@ -112,7 +121,7 @@
     </div>
 </section>
 
-<section>
+<section lang="zh-CN">
     <h2>为什么是「工作室」而不是「皮肤包」<small>FEATURES</small></h2>
     <p class="lead">顶栏常驻入口，打开即调；每一次调整即时生效并按用户保存。</p>
     <div class="feat">
@@ -126,7 +135,7 @@
     <div class="note"><b>可访问性承诺：</b>10 组令牌的关键文字/背景对均按 WCAG 相对亮度实测（正文 ≥ 7:1 AAA 为主），焦点环、reduced-motion、滚动条语言齐备；Element Plus 组件变量同步接管，混合栈观感统一。</div>
 </section>
 
-<section>
+<section lang="zh-CN">
     <h2>真实界面截图<small>SCREENSHOTS</small></h2>
     <p class="lead">以下截图来自 Odoo 18 真实实例（合同管理业务数据），非设计稿。</p>
     <div class="shots">
@@ -139,7 +148,7 @@
     </div>
 </section>
 
-<section>
+<section lang="zh-CN">
     <h2>兼容与安装<small>COMPATIBILITY</small></h2>
     <table>
         <tr><th>项目</th><th>说明</th></tr>
@@ -158,9 +167,98 @@
     </ol>
 </section>
 
+<section id="en" lang="en">
+    <h2>Five themes, five business personalities<small>THEME MATRIX</small></h2>
+    <p class="lead">From neutral white-label deployments to a dark-first SVIP flagship, every theme ships with its own radius, density and typography defaults — not just a different color palette.</p>
+    <div class="grid5">
+        <div class="tcard">
+            <div class="head h-cel"><b>Celadon 青瓷</b><p>Warm paper + celadon green + gold seal · composed and trustworthy</p></div>
+            <div class="body">
+                <div class="sw"><i style="background:#f5f3ec"></i><i style="background:#2e7d6b"></i><i style="background:#a9853c"></i><i style="background:#20332c"></i></div>
+                <div class="kv"><span>Profile</span><b>10px radius · comfortable density · serif headings</b><span>Contrast</span><b>Primary on white 7.09:1 AAA</b><span>Best for</span><b>Contracts, legal and document-heavy teams</b></div>
+            </div>
+        </div>
+        <div class="tcard">
+            <div class="head h-mer"><b>Meridian 子午</b><p>Steel blue + cool porcelain gray + amber seal · built for long data sessions</p></div>
+            <div class="body">
+                <div class="sw"><i style="background:#f2f4f7"></i><i style="background:#1f5a96"></i><i style="background:#b45309"></i><i style="background:#16222e"></i></div>
+                <div class="kv"><span>Profile</span><b>6px radius · compact density · monospaced numbers</b><span>Contrast</span><b>Body on background 13.76:1 AAA</b><span>Best for</span><b>Finance, settlement and high-frequency tables</b></div>
+            </div>
+        </div>
+        <div class="tcard">
+            <div class="head h-bla"><b>Blanc 皓白</b><p>Pure white + graphite + vermilion seal · a neutral canvas with no brand bias</p></div>
+            <div class="body">
+                <div class="sw"><i style="background:#ffffff"></i><i style="background:#1c1917"></i><i style="background:#c2410c"></i><i style="background:#f5f5f4"></i></div>
+                <div class="kv"><span>Profile</span><b>2px radius · comfortable density · system fonts</b><span>Contrast</span><b>Primary on white 17.49:1 AAA</b><span>Best for</span><b>White-label, OEM and minimalist deployments</b></div>
+            </div>
+        </div>
+        <div class="tcard">
+            <div class="head h-con"><b>Consul 领事</b><p>Navy suit + silver shirt + burgundy tie · the language of the boardroom</p></div>
+            <div class="body">
+                <div class="sw"><i style="background:#f5f7fa"></i><i style="background:#1f3a5f"></i><i style="background:#8c2f39"></i><i style="background:#12233a"></i></div>
+                <div class="kv"><span>Profile</span><b>4px radius · comfortable density · restrained shadows</b><span>Contrast</span><b>Primary on white 11.48:1 AAA</b><span>Best for</span><b>Finance, group companies and formal business</b></div>
+            </div>
+        </div>
+        <div class="tcard wide">
+            <div class="head h-svr"><b>Sovereign 御金</b><em>SVIP</em><p>Warm black + gilded gold + champagne text · a dark-first flagship with a light champagne-paper twin</p></div>
+            <div class="body">
+                <div class="sw"><i style="background:#0d0b08"></i><i style="background:#d4af37"></i><i style="background:#e8c86a"></i><i style="background:#f2e9d8"></i><i style="background:#faf6ec"></i></div>
+                <div class="kv"><span>Profile</span><b>8px radius · gilded serif · subtle gold-leaf accents</b><span>Contrast</span><b>Gold on warm black 9.35:1 AAA · champagne on card 15.32:1 AAA</b><span>Best for</span><b>Executive cockpits, board portals, VIP service and annual reports</b></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section lang="en">
+    <h2>Why a Theme Studio, not a skin pack<small>FEATURES</small></h2>
+    <p class="lead">A persistent systray entry opens the studio instantly; every adjustment applies immediately and is saved per user.</p>
+    <div class="feat">
+        <div class="fcard"><div class="ico">◐</div><b>Light/dark twins</b><p>Every theme includes light and dark modes. Dark palettes are low-saturation and tuned for comfortable long shifts.</p></div>
+        <div class="fcard"><div class="ico">▦</div><b>Shape controls</b><p>Adjust radius from 0–16px, comfortable/compact density and font scale from 90–115% at runtime with live preview.</p></div>
+        <div class="fcard"><div class="ico">◉</div><b>Brand accent takeover</b><p>Four presets plus a custom color picker; button text contrast is calculated automatically for white-label deployments.</p></div>
+        <div class="fcard"><div class="ico">⌗</div><b>Monospaced numbers</b><p>Meridian, Consul and Sovereign align amounts and decimal columns for faster scanning and fewer row errors.</p></div>
+        <div class="fcard"><div class="ico">⇄</div><b>Dual-track, zero intrusion</b><p>Compile-time SCSS defaults plus a runtime token layer. No core changes and no residue after uninstall.</p></div>
+        <div class="fcard"><div class="ico">⤓</div><b>Token export</b><p>Export the active theme's complete design tokens as JSON for implementers and custom development.</p></div>
+    </div>
+    <div class="note"><b>Accessibility commitment:</b> key text/background pairs across all 10 theme-mode combinations were measured with WCAG relative luminance (body text mostly ≥ 7:1 AAA). Focus rings, reduced-motion behavior and themed scrollbars are included; Element Plus component variables are bridged where present.</div>
+</section>
+
+<section lang="en">
+    <h2>Real interface screenshots<small>SCREENSHOTS</small></h2>
+    <p class="lead">Captured from a real Odoo 18 instance with contract-management business data — not design mockups.</p>
+    <div class="shots">
+        <figure><img src="img/shot-celadon-light.png" alt="Celadon light dashboard"><figcaption>Celadon 青瓷 · Light · operations dashboard</figcaption></figure>
+        <figure><img src="img/shot-meridian-dark.png" alt="Meridian dark list"><figcaption>Meridian 子午 · Dark night shift · blue list</figcaption></figure>
+        <figure><img src="img/shot-blanc-light.png" alt="Blanc light list"><figcaption>Blanc 皓白 · Pure white canvas · contract drafts</figcaption></figure>
+        <figure><img src="img/shot-sovereign-dark.png" alt="Sovereign black-gold dashboard"><figcaption>Sovereign 御金 · SVIP black gold · executive cockpit</figcaption></figure>
+        <figure><img src="img/shot-studio.png" alt="Theme Studio dialog"><figcaption>Theme Studio · five themes / light-dark / density / radius / accent</figcaption></figure>
+        <figure><img src="img/shot-mobile.png" alt="Mobile Consul theme"><figcaption>375px mobile · collapsed header · no horizontal overflow</figcaption></figure>
+    </div>
+</section>
+
+<section lang="en">
+    <h2>Compatibility and installation<small>COMPATIBILITY</small></h2>
+    <table>
+        <tr><th>Item</th><th>Details</th></tr>
+        <tr><td>Odoo version</td><td>18.0 Community / Enterprise (EE bridge package sold separately)</td></tr>
+        <tr><td>Dependencies</td><td>Only <code>web</code>; installs independently on any Odoo 18 instance</td></tr>
+        <tr><td>Core intrusion</td><td>Zero: no Odoo core files are modified; uninstall restores the native look</td></tr>
+        <tr><td>Mixed frontend</td><td>Element Plus / Vue component variables are bridged where the host uses them</td></tr>
+        <tr><td>Remote dependencies</td><td>Zero: system font stack only; works offline and on intranets</td></tr>
+        <tr><td>License</td><td>OPL-1 (Odoo Proprietary License); per-instance authorization with same-version updates</td></tr>
+    </table>
+    <ol class="steps">
+        <li>Place the module in your addons path and update the apps list;</li>
+        <li>Install <strong>Wanma Theme Studio</strong>;</li>
+        <li>Open the palette icon in the top-right systray and choose a theme, mode and shape;</li>
+        <li>Administrators can set the factory default theme and mode under Settings → Wanma Theme.</li>
+    </ol>
+</section>
+
 <footer>
     <div class="wrap" style="padding:0">Wanma Theme Studio · 玩码产品团队 · 支持：购买后 60 天工单支持 · 同版本免费更新<br>
-    定价与套装（Duet / Atelier 全家桶）见商店 SKU 区；演示数据为种子数据，非真实合同。</div>
+    60-day ticket support after purchase · free updates within the same Odoo version.<br>
+    Demo data is seed data, not real contracts. / 演示数据为种子数据，非真实合同。</div>
 </footer>
 </div>
 </body>
