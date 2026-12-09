@@ -1,12 +1,14 @@
-# wanma Theme Studio · 玩码主题工作室
+# 合同宝主题工作室 · Contract Theme Studio
 
 **Five-theme backend theme suite for Odoo 18** — a single install gives your whole
 back-office five complete, accessibility-audited visual identities, each with light
 and dark modes, three density levels, adjustable radius / font scale / brand accent,
-and a live Theme Studio.
+and a live Theme Studio. Designed for contract, finance, supply chain, OA, CRM and
+other B2B systems that need a modern, clean and minimalist interface.
 
 > Odoo 18 后端五主题套件：一次安装即获得五套完整、经过无障碍审计的视觉身份，
 > 每套含明暗双模式、三档密度、圆角 / 字号 / 品牌主色可调，并附带实时主题工作室。
+> 通用适用于合同、财务、供应链、OA、CRM 等 B 端管理系统，风格现代、清新、简约。
 
 ---
 
@@ -36,7 +38,7 @@ and a live Theme Studio.
 ## Install · 安装
 
 1. Place the `cms_theme` folder into your Odoo 18 addons path.
-2. Update the apps list, then install **Wanma Theme Studio**.
+2. Update the apps list, then install **合同宝主题工作室 · Contract Theme Studio**.
 3. Open the Theme Studio from the systray (top-right) and pick a theme.
 
 ```bash
@@ -57,4 +59,4 @@ Purchasing through the store grants the license, official updates, and support.
 
 ## Author · 作者
 
-Wanma Product · © 2026. All rights reserved.
+合同宝产品团队 / Contract Product · © 2026. All rights reserved.

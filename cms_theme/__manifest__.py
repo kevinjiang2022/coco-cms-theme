@@ -1,18 +1,21 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "玩码主题工作室 · Wanma Theme Studio",
+    "name": "合同宝主题工作室 · Contract Theme Studio",
     "version": "18.0.1.0.0",
     "license": "OPL-1",
     "category": "Theme",
-    "summary": "五套商业级 Odoo 18 后端主题 × 明暗孪生 / Five commercial backend themes with light-dark modes",
+    "summary": "通用 B 端现代清新简约主题 × 明暗孪生 / Modern minimalist B2B themes with light-dark modes",
     "description": """
-Wanma Theme Studio · 玩码主题工作室
+合同宝主题工作室 · Contract Theme Studio
 ====================================
 Five commercial backend themes for Odoo 18, each with light/dark twin modes.
-Runtime switching, per-user persistence, white-label friendly and zero core intrusion.
+A modern, clean and minimalist visual system for contract, finance, supply chain,
+OA, CRM and other B2B applications. Runtime switching, per-user persistence,
+white-label friendly and zero core intrusion.
 
 五套商业级 Odoo 18 后端主题，每套均含浅色 / 深色孪生模式。
-支持运行时切换、按用户持久化、白标定制，并零侵入 Odoo 基座。
+通用适用于合同、财务、供应链、OA、CRM 等 B 端管理系统，
+风格现代、清新、简约，支持运行时切换、按用户持久化、白标定制，并零侵入 Odoo 基座。
 
 Themes / 主题：
 * Celadon 青瓷 — warm paper + celadon green / 纸墨青绿 + 金印
@@ -30,7 +33,7 @@ Compatibility / 兼容性：
 Odoo 18.0 Community / Enterprise; depends only on web; system fonts only.
 Requires a valid OPL-1 license.
 """,
-    "author": "Wanma Product",
+    "author": "合同宝产品团队 / Contract Product",
     "depends": ["web"],
     "data": [
         "security/cms_theme_security.xml",
@@ -57,7 +60,7 @@ Requires a valid OPL-1 license.
         ],
     },
     "images": ["static/description/banner.png"],
-    "price": 20.53,
+    "price": 68.8,
     "currency": "EUR",
     "installable": True,
     "application": False,

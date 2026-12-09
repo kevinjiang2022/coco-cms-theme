@@ -17,7 +17,7 @@
     </t>
 
     <t t-name="cms_theme.ThemeStudio">
-        <Dialog size="'lg'" title="'玩码主题工作室'" contentClass="'qj-studio'">
+        <Dialog size="'lg'" title="'合同宝主题工作室'" contentClass="'qj-studio'">
             <div class="qj-sec">
                 <div class="qj-sec-title">主题皮肤</div>
                 <div t-if="!hasThemes" class="qj-hint">主题注册表未加载（会话信息缺失），当前仅出厂令牌生效；请刷新页面重试。</div>
